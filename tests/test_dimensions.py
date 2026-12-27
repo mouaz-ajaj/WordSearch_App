@@ -15,6 +15,7 @@ if app_dir not in sys.path:
     sys.path.insert(0, app_dir)
 
 from ar_wordsearch.dimensions import CELL_PX, best_count, count_dimensions, fit_grid
+from ar_wordsearch.cells import build_cell_map
 from ar_wordsearch.grid import find_grid_frame
 from ar_wordsearch.perspective import rectify_grid
 from ar_wordsearch.video import detection_copy, run_live, warp_preview
@@ -38,7 +39,47 @@ def detect_and_count(frame):
     return fit_grid(frame, rectify_grid(frame, quad))
 
 
+def padded_page(rows, cols, padding, ruled=False):
+    """Move the outline independently of the known 480-pixel letter lattice."""
+    left, top, right, bottom = padding
+    board = sample(rows, cols, ruled)[125:605, 400:880].copy()
+    board[:4] = board[-4:] = board[:, :4] = board[:, -4:] = 255
+    height, width = 480 + top + bottom, 480 + left + right
+    paper = np.full((height, width, 3), 255, np.uint8)
+    paper[top:top+480, left:left+480] = board
+    cv.rectangle(paper, (2, 2), (width-3, height-3), (0, 0, 0), 4)
+    return cv.copyMakeBorder(paper, 30, 30, 30, 30, cv.BORDER_CONSTANT, value=(215,)*3)
+
+
 class DimensionTests(unittest.TestCase):
+    def test_unknown_margins_keep_counts_and_camera_centers(self):
+        for rows, cols in [(8, 8), (8, 16), (16, 8), (16, 16), (10, 14),
+                           (12, 9), (14, 10), (13, 13)]:
+            for padding in [(25, 25, 25, 25), (0, 30, 48, 0), (100, 15, 10, 88),
+                            (90, 0, 0, 0), (150, 115, 150, 115), (13, 13, 13, 13),
+                            (230, 55, 2, 125)]:
+                for ruled in (False, True):
+                    with self.subTest(rows=rows, cols=cols, padding=padding, ruled=ruled):
+                        frame = padded_page(rows, cols, padding, ruled)
+                        result, layout = detect_and_count(frame)
+                        self.assertIsNotNone(layout)
+                        self.assertEqual((layout.rows, layout.cols), (rows, cols))
+                        self.assertEqual(result.warped.shape[:2], (rows*CELL_PX, cols*CELL_PX))
+                        cells = build_cell_map(result, layout)
+                        # Check the known physical centers, not just an H/H_inv round-trip.
+                        actual = np.array([v.image_center for v in cells.values()])
+                        step = np.array([480/cols, 480/rows])
+                        expected = np.array([(c+0.5, r+0.5) for r, c in cells]) * step
+                        expected += [30+padding[0], 30+padding[1]]
+                        self.assertLess(np.max(np.abs(actual - expected) / step), 0.21)
+
+    def test_asymmetric_margins_after_rotation(self):
+        frame = padded_page(10, 14, (25, 95, 80, 5))
+        for k in range(4):
+            result, layout = detect_and_count(np.rot90(frame, k).copy())
+            self.assertEqual((layout.rows, layout.cols), (14, 10) if k % 2 else (10, 14))
+            np.testing.assert_allclose(result.H_inv @ result.H, np.eye(3), atol=1e-8)
+
     def test_all_sizes_with_and_without_printed_lines(self):
         for ruled in (False, True):
             for rows in range(8, 17):

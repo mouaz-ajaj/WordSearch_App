@@ -1,15 +1,16 @@
 """T2.3: infer grid dimensions from the rectified image, then warp square cells."""
 
 from dataclasses import dataclass
+from typing import Optional
 
 import cv2 as cv
 import numpy as np
 
 if __package__:
-    from .grid import MIN_COUNT, MAX_COUNT, ink_mask, projection_evidence, remove_grid_lines
+    from .grid import MIN_COUNT, MAX_COUNT, ink_mask, letter_bounds, projection_evidence, remove_grid_lines
     from .perspective import warp_from_corners
 else:
-    from grid import MIN_COUNT, MAX_COUNT, ink_mask, projection_evidence, remove_grid_lines
+    from grid import MIN_COUNT, MAX_COUNT, ink_mask, letter_bounds, projection_evidence, remove_grid_lines
     from perspective import warp_from_corners
 
 
@@ -24,6 +25,7 @@ class Dimensions:
     col_profile: np.ndarray
     row_scores: np.ndarray
     col_scores: np.ndarray
+    bounds: Optional[tuple] = None  # x0, y0, x1, y1 (exclusive) in the temporary warp
 
     @property
     def size(self):
@@ -45,11 +47,15 @@ def count_dimensions(warped):
         return None
     gray = cv.cvtColor(warped, cv.COLOR_BGR2GRAY) if warped.ndim == 3 else warped
     ink = ink_mask(gray, 7)
-    # Erase the outer frame, while keeping the original sampling interval.
+    # Erase the outer frame before estimating the extent of the letters.
     margin = max(1, round(min(gray.shape) * 0.018))
     ink[:margin] = ink[-margin:] = 0
     ink[:, :margin] = ink[:, -margin:] = 0
     ink = remove_grid_lines(ink)
+    bounds = letter_bounds(ink)
+    if bounds is not None:
+        x0, y0, x1, y1 = bounds
+        ink = ink[y0:y1, x0:x1]
     if not 0.02 <= ink.mean() / 255 <= 0.45:
         return None
     row_profile, row_scores = projection_evidence(ink.T)
@@ -58,7 +64,7 @@ def count_dimensions(warped):
     cols = best_count(col_scores)
     if rows is None or cols is None:
         return None
-    return Dimensions(rows, cols, row_profile, col_profile, row_scores, col_scores)
+    return Dimensions(rows, cols, row_profile, col_profile, row_scores, col_scores, bounds)
 
 
 def fit_grid(frame, initial):
@@ -69,7 +75,12 @@ def fit_grid(frame, initial):
     if layout is None:
         return initial, None
     # Sample the full camera image once for the final result. Do not stretch a preview.
-    final = warp_from_corners(frame, initial.corners, layout.size)
+    corners = initial.corners
+    if layout.bounds is not None:
+        x0, y0, x1, y1 = layout.bounds
+        target = np.float32([[x0, y0], [x1-1, y0], [x1-1, y1-1], [x0, y1-1]])
+        corners = cv.perspectiveTransform(target[None], initial.H_inv)[0]
+    final = warp_from_corners(frame, corners, layout.size)
     if final is None:
         return initial, None
     return final, layout

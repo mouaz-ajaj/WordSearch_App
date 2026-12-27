@@ -85,6 +85,60 @@ def remove_grid_lines(ink):
     return cv.subtract(ink, cv.dilate(lines, np.ones((3, 3), np.uint8)))
 
 
+def _axis_span(centers, sizes, length):
+    """Fit equally spaced letter bands, then extend by half a cell at each end."""
+    values = np.sort(centers)
+    # Use glyph size, not the width of the surrounding paper, to separate bands.
+    gap = max(2, 0.6 * np.median(sizes))
+    groups = np.split(values, np.flatnonzero(np.diff(values) > gap) + 1)
+    bands = [np.median(g) for g in groups if len(g) >= MIN_COUNT // 2]
+    if not MIN_COUNT <= len(bands) <= MAX_COUNT:
+        return None
+    index = np.arange(len(bands))
+    pitch, first = np.polyfit(index, bands, 1)
+    if pitch < 5 or np.max(np.abs(bands - (first + pitch * index))) > 0.2 * pitch:
+        return None
+    # Assign every component to the nearest band to check 2-D occupancy below.
+    positions = (centers - first) / pitch
+    slots = np.rint(positions).astype(int)
+    valid = (slots >= 0) & (slots < len(bands)) & (np.abs(positions - slots) < 0.3)
+    # Coordinates are in pixel-edge units. Keep the original span for tiny offsets.
+    start = max(0, round(first - pitch / 2))
+    stop = min(length, round(first + pitch * (len(bands) - 0.5)))
+    if max(start, length - stop) < 0.16 * pitch:
+        start, stop = 0, length
+    return start, stop, len(bands), slots, valid
+
+
+def letter_bounds(ink):
+    """Find extra blank margins only when marks form a well-supported lattice."""
+    h, w = ink.shape
+    stats = cv.connectedComponentsWithStats(ink)[2][1:]
+    widths, heights, areas = stats[:, 2:].T
+    keep = ((areas >= max(4, ink.size * 0.01 / MAX_COUNT**2))
+            & (widths < w / MIN_COUNT) & (heights < h / MIN_COUNT))
+    if np.count_nonzero(keep) < MIN_COVERAGE * MIN_COUNT**2:
+        return None
+    x, y, widths, heights, _ = stats[keep].T
+    horizontal = _axis_span(x + widths / 2, widths, w)
+    vertical = _axis_span(y + heights / 2, heights, h)
+    if horizontal is None or vertical is None:
+        return None
+    x0, x1, cols, c, valid_x = horizontal
+    y0, y1, rows, r, valid_y = vertical
+    if (x0, y0, x1, y1) == (0, 0, w, h):
+        return None
+    occupied = np.unique((r * cols + c)[valid_x & valid_y]).size
+    if occupied < MIN_COVERAGE * rows * cols:
+        return None
+    # On noisy frames, fragments of the same glyph can bias a small adjustment.
+    # Keep the original frame unless at least half a cell of space is unused.
+    padding = max((w - x1 + x0) * cols / (x1 - x0), (h - y1 + y0) * rows / (y1 - y0))
+    if padding < 0.5 and occupied < 0.95 * len(x):
+        return None
+    return x0, y0, x1, y1
+
+
 def projection_evidence(ink):
     """Project onto x. Passing ink.T instead projects onto y."""
     # Each strip supplies a profile. Summing magnitudes tolerates small local shifts.
@@ -106,6 +160,7 @@ class Evidence:
     score: float = 0.0
     coverage: Optional[float] = None
     variation: Optional[float] = None
+    ruled_cells: int = 0
 
 
 def cell_evidence(ink, rows, cols, score):
@@ -124,17 +179,7 @@ def cell_evidence(ink, rows, cols, score):
     return Evidence(reason, score, coverage, variation)
 
 
-def evaluate_candidate(gray, quad):
-    # Temporary normalization only. Full-resolution rectification belongs to T2.2.
-    last = PATCH - 1
-    square = np.float32([[0, 0], [0, last], [last, last], [last, 0]])
-    transform = cv.getPerspectiveTransform(quad, square)
-    patch = cv.warpPerspective(gray, transform, (PATCH, PATCH))
-    ink = ink_mask(patch, 7)
-    # Do not count the frame as letter strokes.
-    ink[:5] = ink[-5:] = 0
-    ink[:, :5] = ink[:, -5:] = 0
-    ink = remove_grid_lines(ink)
+def _evaluate_ink(ink, ruled):
     if not 0.035 <= ink.mean() / 255 <= 0.40:
         return Evidence("Too little or too much ink")
     # Empty ruled boxes can also repeat. Require several separate ink marks.
@@ -151,7 +196,48 @@ def evaluate_candidate(gray, quad):
         return Evidence("Weak row or column pattern", score)
     rows = MIN_COUNT + int(row_scores.argmax())
     cols = MIN_COUNT + int(col_scores.argmax())
-    return cell_evidence(ink, rows, cols, score)
+    evidence = cell_evidence(ink, rows, cols, score)
+    if ruled and evidence.reason is None:
+        evidence.ruled_cells = round(evidence.coverage * rows * cols)
+    return evidence
+
+
+def evaluate_candidate(gray, quad):
+    # Temporary normalization only. Full-resolution rectification belongs to T2.2.
+    last = PATCH - 1
+    square = np.float32([[0, 0], [0, last], [last, last], [last, 0]])
+    transform = cv.getPerspectiveTransform(quad, square)
+    patch = cv.warpPerspective(gray, transform, (PATCH, PATCH))
+    ink = ink_mask(patch, 7)
+    ink[:5] = ink[-5:] = 0
+    ink[:, :5] = ink[:, -5:] = 0
+    cleaned = remove_grid_lines(ink)
+    ruled = cv.countNonZero(ink) - cv.countNonZero(cleaned) > 0.05 * ink.size
+    evidence = _evaluate_ink(cleaned, ruled)
+    # Wide margins can hide the repeat peak even before T2.3. Never promote
+    # the outer paper outline when it contains another complete grid frame.
+    if evidence.reason is None:
+        return evidence
+    bounds = letter_bounds(cleaned)
+    if bounds is None:
+        return evidence
+    contours, _ = cv.findContours(ink, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
+    # An uninterrupted white interior encloses another frame. A set of
+    # adjacent ruled cells, by contrast, contains many small holes.
+    if any(cv.contourArea(c, oriented=True) > 0.1 * ink.size for c in contours):
+        return evidence
+    x0, y0, x1, y1 = bounds
+    retry = _evaluate_ink(cleaned[y0:y1, x0:x1], ruled)
+    return retry if retry.reason is None else evidence
+
+
+def _prefer(candidate, previous):
+    # Internal rules can form a second, very regular rectangle missing the
+    # outermost letters. Prefer the complete ruled grid over that sub-grid.
+    if candidate.ruled_cells and previous.ruled_cells:
+        if abs(candidate.ruled_cells - previous.ruled_cells) >= MIN_COUNT:
+            return candidate.ruled_cells > previous.ruled_cells
+    return candidate.score > previous.score
 
 
 def find_grid_frame(small, full_shape, diagnostics=None):
@@ -165,7 +251,7 @@ def find_grid_frame(small, full_shape, diagnostics=None):
             tested += 1
             candidate = evaluate_candidate(gray, quad)
             if candidate.reason is None:
-                if best is None or candidate.score > evidence.score:
+                if best is None or _prefer(candidate, evidence):
                     best, evidence = quad, candidate
             elif best is None and candidate.score >= evidence.score:
                 evidence = candidate

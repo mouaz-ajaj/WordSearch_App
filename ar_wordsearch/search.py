@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 
 if __package__:
     from .cells import DIRECTIONS
@@ -10,13 +11,16 @@ else:
 
 
 def load_words(path):
+    """Keep one A-Z word per nonempty cleaned line, in the original order."""
     lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
-    words = [s.strip() for s in lines if s.strip()]
+    words = []
+    for line in lines:
+        word = re.sub(r"[^A-Za-z]", "", line).upper()
+        if word:
+            words.append(word)
     if not 5 <= len(words) <= 10:
-        raise ValueError("Expected 5 to 10 words, one per line.")
-    if any(not w.isascii() or not w.isalpha() for w in words):
-        raise ValueError("Use only letters A-Z, one word per line.")
-    return tuple(w.upper() for w in words)
+        raise ValueError(f"Expected 5 to 10 words, one per line. Found {len(words)} after cleaning.")
+    return tuple(words)
 
 
 @dataclass(frozen=True)

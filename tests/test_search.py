@@ -39,10 +39,21 @@ class SearchTests(unittest.TestCase):
             p = Path(folder)/"words.txt"
             p.write_text("cat\n MOM\n\nApple\nDOG\nCat\n", encoding="utf-8-sig")
             self.assertEqual(load_words(p), ("CAT","MOM","APPLE","DOG","CAT"))
-            for text in ["one\ntwo", "a\n"*11, "a\n"*4 + "t3"]:
-                p.write_text(text)
+            for text in ["one\ntwo", "a\n"*11, "a\n"*4 + "123،..."]:
+                p.write_text(text, encoding="utf-8")
                 with self.assertRaises(ValueError):
                     load_words(p)
+
+    def test_clean_numbered_words_before_counting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "words.txt"
+            text = ("1. segment,\n٢) bLoB،\n\n---\n 3 - meDian!\n٤٥٦\n"
+                    "• HARRIS;\n5) La-Place\n6. RoB0ot\n\tcan ny\n"
+                    "[otsu]\n...\nt3\n10. BLOB\n")
+            p.write_text(text, encoding="utf-8-sig")
+            self.assertEqual(load_words(p), ("SEGMENT", "BLOB", "MEDIAN", "HARRIS",
+                                             "LAPLACE", "ROBOT", "CANNY", "OTSU", "T", "BLOB"))
+            self.assertEqual(p.read_text(encoding="utf-8-sig"), text)
 
     def test_all_eight_directions_and_no_wrapping(self):
         for direction, (dr,dc) in DIRECTIONS.items():
