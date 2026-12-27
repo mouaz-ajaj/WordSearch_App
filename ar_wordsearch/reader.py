@@ -118,26 +118,37 @@ def shape_scores(scores, tile):
     return best
 
 
+def refine_scores(images, scores, vectors):
+    """Batch the same nine TM_CCOEFF_NORMED offsets for the 12 shortlisted styles."""
+    h, w = images[0].shape
+    # Bound the temporary arrays even on a large grid.
+    for start in range(0, len(images), 64):
+        batch = images[start:start+64]
+        block = scores[start:start+64]
+        by_style = block.reshape(len(batch), -1, 26)
+        shortlist = np.argsort(-by_style.max(axis=1), axis=1)[:, :6]
+        selected = np.take_along_axis(by_style, shortlist[:, None, :], axis=2)
+        styles = np.argsort(-selected, axis=1)[:, :2]
+        indices = (styles * 26 + shortlist[:, None, :]).reshape(len(batch), -1)
+        padded = np.pad(batch, ((0, 0), (1, 1), (1, 1)))
+        tiles = np.stack([padded[:, y:y+h, x:x+w] for y in range(3) for x in range(3)], axis=1)
+        shifts = centered_vectors(tiles.reshape(-1, h, w)).reshape(len(batch), 9, -1)
+        peak = (shifts @ vectors[indices].transpose(0, 2, 1)).max(axis=1)
+        np.put_along_axis(block, indices, peak, axis=1)
+
+
 def read_grid(glyphs, use_shape=True, baseline=False):
     """Read the supplied orientation. Invalid cells keep their original position."""
     readings = dict.fromkeys(glyphs, UNKNOWN)
     keys = [k for k, g in glyphs.items() if g.valid and np.ptp(g.normalized) > 0]
     if not keys:
         return readings
-    templates, vectors = template_bank(baseline)
+    _, vectors = template_bank(baseline)
     images = [smooth(glyphs[k].normalized) for k in keys]
     # Compare every cell against all 208 references in one matrix product.
     centered = centered_vectors(images) @ vectors.T
-    for key, image, scores in zip(keys, images, centered):
-        # Refine the two strongest styles of the six leading letters at +/-1 px.
-        # The center is one of the nine locations checked by Lab 6's matcher.
-        by_style = scores.reshape(-1, 26)
-        shortlist = np.argsort(-by_style.max(axis=0))[:6]
-        styles = np.argsort(-by_style[:, shortlist], axis=0)[:2]
-        padded = cv.copyMakeBorder(image, 1, 1, 1, 1, cv.BORDER_CONSTANT, value=0)
-        for i in (styles * 26 + shortlist).ravel():
-            response = cv.matchTemplate(padded, templates[i], cv.TM_CCOEFF_NORMED)
-            scores[i] = response.max()
+    refine_scores(images, centered, vectors)
+    for key, scores in zip(keys, centered):
         readings[key] = rank_letters(shape_scores(scores, glyphs[key].normalized)
                                      if use_shape else scores)
     return readings

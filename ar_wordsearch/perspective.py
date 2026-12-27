@@ -14,6 +14,16 @@ class RectifiedGrid:
     H_inv: np.ndarray        # Rectified grid -> camera
 
 
+def cell_span(corners, rows, cols):
+    """Shortest and longest projected cell sides in original camera pixels."""
+    lattice = np.float32([[0, 0], [cols, 0], [cols, rows], [0, rows]])
+    transform = cv.getPerspectiveTransform(lattice, np.float32(corners))
+    points = np.indices((rows+1, cols+1))[::-1].transpose(1, 2, 0)
+    projected = cv.perspectiveTransform(np.ascontiguousarray(points, np.float32), transform)
+    lengths = [np.linalg.norm(np.diff(projected, axis=i), axis=2) for i in (0, 1)]
+    return float(min(a.min() for a in lengths)), float(max(a.max() for a in lengths))
+
+
 def valid_cycle(points):
     """With y increasing downwards, positive turns are clockwise."""
     edges = np.roll(points, -1, axis=0) - points

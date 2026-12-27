@@ -117,12 +117,13 @@ def isolate(gray, binary=None):
     return Glyph(gray, mask, chosen, normalize(chosen), "ok")
 
 
-def extract_glyphs(warped, cells, baseline=False):
+def extract_glyphs(warped, cells, baseline=False, binary=None):
     """Keep the original (row, col) key even for an unusable cell."""
     if not cells:
         return {}
     gray = cv.cvtColor(warped, cv.COLOR_BGR2GRAY) if warped.ndim == 3 else warped
-    binary = ink_mask(gray, baseline)
+    if binary is None:
+        binary = ink_mask(gray, baseline)
     glyphs = {}
     for key, cell in cells.items():
         x0, y0, x1, y1 = cell.bounds

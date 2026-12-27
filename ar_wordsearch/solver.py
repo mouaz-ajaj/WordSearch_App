@@ -8,10 +8,12 @@ import numpy as np
 
 if __package__:
     from .glyphs import normalize
+    from .lighting import combine
     from .reader import read_grid
     from .search import load_words, search_words
 else:
     from glyphs import normalize
+    from lighting import combine
     from reader import read_grid
     from search import load_words, search_words
 
@@ -41,7 +43,15 @@ class Orientation:
     original: dict  # upright position -> T2.4 position
 
 
-def read_orientations(glyphs, layout, initial=None):
+def read_orientations(glyphs, layout, initial=None, alternate=None):
+    views = _orientations(glyphs, layout, initial)
+    if alternate is not None:
+        for view, other in zip(views, _orientations(alternate, layout)):
+            view.readings = {k: combine(v, other.readings[k]) for k, v in view.readings.items()}
+    return views
+
+
+def _orientations(glyphs, layout, initial=None):
     """Rotate the cell positions AND the ink. Segmentation is shared across turns."""
     positions = np.arange(layout.rows * layout.cols).reshape(layout.rows, layout.cols)
     views = []

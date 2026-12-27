@@ -1,6 +1,7 @@
 """Live video, preprocessing, grid detection and perspective correction."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import os
 import time
 
@@ -19,6 +20,8 @@ if __package__:
     from .search import load_words
     from .file_picker import OpenButton, open_photos
     from .ruled_photo import rectify_ruled_photo
+    from .live import LiveSession, live_preview
+    from .lighting import alternate_glyphs
 else:
     from preprocessing import Preprocessing
     from grid import find_grid_frame, draw_grid_frame
@@ -31,6 +34,8 @@ else:
     from search import load_words
     from file_picker import OpenButton, open_photos
     from ruled_photo import rectify_ruled_photo
+    from live import LiveSession, live_preview
+    from lighting import alternate_glyphs
 
 
 WINDOW = "AR Word Search | Live video"
@@ -198,7 +203,7 @@ def preview(images, small, fps, read_ms, resize_ms, paused, message, mirror, det
     state = "PAUSED" if paused else "LIVE"
     lines = [
         f"{state}   FPS {fps:.1f}   Read {read_ms:.1f} ms   Resize {resize_ms:.2f} ms",
-        f"Full {w}x{h}  M Mirror {'ON' if mirror else 'OFF'}  G Grid  W Warp  D Count  J Cells  F Isolate  H Read  V Solve",
+        f"Full {w}x{h}  M Mirror {'ON' if mirror else 'OFF'}  G Grid  W Warp  D Count  J Cells  F Isolate  H Read  V Solve  Y T4",
         "0 Off  1 Gaussian  2 Median  3 Bilateral    O Otsu  A Adaptive  C Compare  T No threshold",
         message or "K Size 3/5   N Noise   B Blur   L Shadow   R Reset   Space Pause   S Save   Q Quit",
     ]
@@ -380,14 +385,25 @@ def solve_photo(frame, words, filename):
         result, layout = rectify_ruled_photo(frame)
     if layout is None:
         raise ValueError("No readable grid. Show the full border and flatten the page, then retry.")
-    glyphs = extract_glyphs(result.warped, build_cell_map(result, layout))
-    return result.warped, solve(read_orientations(glyphs, layout), words, filename)
+    cells = build_cell_map(result, layout)
+    glyphs = extract_glyphs(result.warped, cells)
+    extra = alternate_glyphs(result.warped, cells)
+    return result.warped, solve(read_orientations(glyphs, layout, alternate=extra), words, filename)
 
 
 def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, cells=False,
-             glyphs=False, read=False, solving=False, words=None):
+             glyphs=False, read=False, solving=False, words=None, states=False):
     lists = word_sources(source, words)
     list_index = 0
+    reader = ThreadPoolExecutor(max_workers=1, thread_name_prefix="grid-reader")
+
+    def new_session():
+        # All camera frames are CPU arrays. Avoid the first ORB call probing
+        # the OpenCL driver while the preview is waiting for a frame.
+        cv.ocl.setUseOpenCL(False)
+        return LiveSession(lists[list_index] if lists else None, executor=reader)
+
+    session = new_session() if states else None
     views = solution = None
     read = read or solving
     stream = VideoSource(source)
@@ -427,7 +443,10 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
                 read_ms = (after_read - start) * 1000
                 resize_ms = (after_resize - after_read) * 1000
 
-            if not paused or changed:
+            if session is not None:
+                if not paused:
+                    session.step(frame, small)
+            elif not paused or changed:
                 if warp or dimensions:
                     tick = time.perf_counter()
                     info = {}
@@ -476,7 +495,8 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
                     path = lists[list_index]
                     requested = load_words(path)
                     if views is None:
-                        views = read_orientations(isolated, layout, readings)
+                        extra = alternate_glyphs(result.warped, cell_map)
+                        views = read_orientations(isolated, layout, readings, extra)
                     solution = solve(views, requested, path.parent.name + "/" + path.name)
                 except (OSError, ValueError) as error:
                     print(error)
@@ -487,7 +507,9 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
                 after_processing = time.perf_counter()
             if time.perf_counter() >= message_until:
                 message = ""
-            if solution is not None:
+            if session is not None:
+                view = live_preview(frame, session, fps, paused, mirror, message)
+            elif solution is not None:
                 view = solution_preview(result.warped, solution)
                 if message:
                     cv.rectangle(view, (600, 592), (1279, 649), (38, 29, 20), -1)
@@ -524,6 +546,40 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
             if button.clicked or key in (ord("i"), ord("I")):
                 button.clicked = False
                 open_photos(solve_photo)
+                continue
+            if key in (ord("y"), ord("Y")):
+                # Neither a frozen T3 solution nor a T4 lock may cross modes.
+                if session is not None:
+                    session.cancel()
+                session = new_session() if session is None else None
+                paused = inspect_current = changed = False
+                grid = warp = dimensions = cells = glyphs = read = solving = False
+                result = layout = selected = isolated = readings = views = solution = None
+                cell_map = {}
+                message = ""
+                continue
+            if session is not None:
+                if key in (ord("r"), ord("R"), 9):
+                    if key == 9 and lists:
+                        list_index = (list_index + 1) % len(lists)
+                    if not lists:
+                        lists = word_sources(source, words)
+                    session.cancel()
+                    session = new_session()
+                    message = ""
+                elif key in (ord("p"), ord("P"), ord(" ")):
+                    paused = not paused
+                elif key in (ord("m"), ord("M")):
+                    mirror = not mirror
+                elif key in (ord("k"), ord("K")):
+                    session.show_points = not session.show_points
+                elif key in (ord("s"), ord("S")):
+                    try:
+                        message = "Saved " + save_snapshot(frame)
+                    except (OSError, cv.error) as error:
+                        print(error)
+                        message = "Snapshot failed"
+                    message_until = time.perf_counter() + 2
                 continue
             if inspect_current or isolated:
                 paused = bool(isolated)
@@ -623,6 +679,9 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
                     message = "Save failed. Check the terminal."
                 message_until = time.perf_counter() + 2
     finally:
+        if session is not None:
+            session.cancel()
+        reader.shutdown(wait=False)
         stream.release()
         cv.destroyAllWindows()
         if frame_times:
@@ -644,6 +703,7 @@ def main():
     modes.add_argument("--glyphs", action="store_true", help="pause on the first grid to isolate its letters (F)")
     modes.add_argument("--read", action="store_true", help="read the first upright letter grid (H)")
     modes.add_argument("--solve", action="store_true", help="solve the first detected grid at four angles (V)")
+    modes.add_argument("--states", action="store_true", help="T4 live states and ORB grid tracking (Y)")
     args = parser.parse_args()
     if args.open:
         open_photos(solve_photo)
@@ -652,7 +712,7 @@ def main():
     try:
         run_live(source, mirror=args.mirror, grid=args.grid, warp=args.warp,
                  dimensions=args.dimensions, cells=args.cells, glyphs=args.glyphs, read=args.read,
-                 solving=args.solve, words=args.words)
+                 solving=args.solve, words=args.words, states=args.states)
     except (OSError, ValueError, cv.error) as error:
         raise SystemExit(str(error)) from error
 

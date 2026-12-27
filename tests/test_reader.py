@@ -16,7 +16,7 @@ if not __package__:
 
 from ar_wordsearch.glyphs import isolate
 from ar_wordsearch.reader import (ALPHABET, FONTS, STROKES, UNKNOWN, centered_vectors,
-                                  rank_letters, read_grid, template_bank)
+                                  rank_letters, read_grid, refine_scores, template_bank)
 from ar_wordsearch.video import run_live, warp_screen
 from tests.test_dimensions import sample
 
@@ -45,6 +45,21 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(result.review)
         self.assertAlmostEqual(result.gap, 0.01, places=5)
         self.assertAlmostEqual(result.confidence, 0.90, places=5)
+
+    def test_batched_shifts_match_individual_template_search_across_batches(self):
+        tiles, vectors = template_bank()
+        images = [np.roll(t, 1, axis=i % 2) for i, t in enumerate(tiles[:67])]
+        actual = centered_vectors(images) @ vectors.T
+        expected = actual.copy()
+        for image, scores in zip(images, expected):
+            by_style = scores.reshape(-1, 26)
+            letters = np.argsort(-by_style.max(axis=0))[:6]
+            styles = np.argsort(-by_style[:, letters], axis=0)[:2]
+            padded = np.pad(image, 1)
+            for index in (styles * 26 + letters).ravel():
+                scores[index] = cv.matchTemplate(padded, tiles[index], cv.TM_CCOEFF_NORMED).max()
+        refine_scores(images, actual, vectors)
+        np.testing.assert_allclose(actual, expected, atol=2e-5)
 
     def test_weak_score_does_not_force_a_letter(self):
         result = rank_letters(np.full((8, 26), 0.2))
