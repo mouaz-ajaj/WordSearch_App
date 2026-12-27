@@ -119,7 +119,7 @@ def letter_rows(solution):
     return ["".join(v.readings[r, c].letter for c in range(v.cols)) for r in range(v.rows)]
 
 
-def solution_preview(warped, solution):
+def solution_preview(warped, solution, controls="V Solve   Tab List   H Read   E Save   Space Resume   Q Quit"):
     """Inspect the T3 results on a copy of the upright grid, before camera projection."""
     canvas = np.full((650, 1280, 3), (38, 29, 20), np.uint8)
     white, green, amber, gray = (240, 245, 248), (145, 235, 185), (55, 192, 255), (177, 175, 169)
@@ -147,7 +147,8 @@ def solution_preview(warped, solution):
     label(angle, 336, 37, amber if solution.ambiguous else white, 0.65)
     label(f"{exact} exact     {maybe} check     {len(solution.results)-exact-maybe} missing",
           618, 37, green, 0.78, 2)
-    label(f"List   {solution.word_file[-40:]}", 618, 76)
+    name = solution.word_file if solution.word_file.isascii() else "Selected word list"
+    label(f"List   {name[-40:]}", 618, 76)
     label("WORD", 618, 115, gray)
     label("RESULT", 862, 115, gray)
     label("START      DIR     HITS", 1000, 115, gray)
@@ -169,6 +170,6 @@ def solution_preview(warped, solution):
     line = "    ".join(f"{v['clockwise']} deg: {v['found']}" for v in solution.counts)
     label("Words by rotation", 618, 548, gray)
     label(line, 618, 580, white, 0.65)
-    label("V Solve   Tab List   H Read   E Save   Space Resume   Q Quit", 618, 625, green, 0.57)
+    label(controls, 618, 625, green, 0.57)
     label("CHECK = uncertain match. Start uses row, col from zero.", 28, 625, gray, 0.53)
     return canvas

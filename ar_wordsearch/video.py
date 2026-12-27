@@ -17,6 +17,8 @@ if __package__:
     from .reader import read_grid, reading_arrays, reading_preview
     from .solver import word_sources, read_orientations, solve, solution_data, solution_preview, letter_rows
     from .search import load_words
+    from .file_picker import OpenButton, open_photos
+    from .ruled_photo import rectify_ruled_photo
 else:
     from preprocessing import Preprocessing
     from grid import find_grid_frame, draw_grid_frame
@@ -27,6 +29,8 @@ else:
     from reader import read_grid, reading_arrays, reading_preview
     from solver import word_sources, read_orientations, solve, solution_data, solution_preview, letter_rows
     from search import load_words
+    from file_picker import OpenButton, open_photos
+    from ruled_photo import rectify_ruled_photo
 
 
 WINDOW = "AR Word Search | Live video"
@@ -360,8 +364,24 @@ def warp_screen(frame, result, fps, paused, mirror, timing, message, dimensions=
         color = (145, 235, 185) if pos[1] != 54 else (240, 245, 248)
         if rejection and pos == (12, 88):
             color = (100, 162, 255)
-        cv.putText(view, line, pos, cv.FONT_HERSHEY_SIMPLEX, 0.62, color, 1, cv.LINE_AA)
+        font = 0.62
+        if pos[1] == 25:
+            width = cv.getTextSize(line, cv.FONT_HERSHEY_SIMPLEX, font, 1)[0][0]
+            font *= min(1, (view.shape[1] - 210) / max(width, 1))
+        cv.putText(view, line, pos, cv.FONT_HERSHEY_SIMPLEX, font, color, 1, cv.LINE_AA)
     return view
+
+
+def solve_photo(frame, words, filename):
+    """Run T2 and T3 once, without touching any live or paused camera state."""
+    quad, _, _ = find_grid_frame(detection_copy(frame), frame.shape)
+    result, layout = fit_grid(frame, rectify_grid(frame, quad))
+    if layout is None:
+        result, layout = rectify_ruled_photo(frame)
+    if layout is None:
+        raise ValueError("No readable grid. Show the full border and flatten the page, then retry.")
+    glyphs = extract_glyphs(result.warped, build_cell_map(result, layout))
+    return result.warped, solve(read_orientations(glyphs, layout), words, filename)
 
 
 def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, cells=False,
@@ -384,6 +404,7 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
     result = None
     layout = None
     processing = Preprocessing()
+    button = OpenButton()
     changed = False
     paused = False
     fps = 0.0
@@ -477,7 +498,7 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
                                    readings=(readings or {}) if read else None, read_ms=match_ms)
             else:
                 view = preview(images, small, fps, read_ms, resize_ms, paused, message, mirror, details)
-            cv.imshow(WINDOW, view)
+            button.show(WINDOW, view)
             key = cv.waitKey(30 if paused or isolated else stream.delay_ms) & 0xFF
 
             # Lab 6: time the whole running loop, excluding paused iterations.
@@ -500,6 +521,10 @@ def run_live(source=0, mirror=False, grid=False, warp=False, dimensions=False, c
 
             if key in (27, ord("q"), ord("Q")):
                 break
+            if button.clicked or key in (ord("i"), ord("I")):
+                button.clicked = False
+                open_photos(solve_photo)
+                continue
             if inspect_current or isolated:
                 paused = bool(isolated)
                 inspect_current = False
@@ -611,6 +636,7 @@ def main():
     parser.add_argument("--mirror", action="store_true", help="mirror the preview only (toggle with M)")
     parser.add_argument("--words", help="UTF-8 text file, one word per line (5 to 10 words)")
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--open", action="store_true", help="choose an image and words without a camera")
     modes.add_argument("--grid", action="store_true", help="show grid acceptance or rejection (G)")
     modes.add_argument("--warp", action="store_true", help="show perspective correction (toggle with W)")
     modes.add_argument("--dimensions", action="store_true", help="count rows and columns (toggle with D)")
@@ -619,6 +645,9 @@ def main():
     modes.add_argument("--read", action="store_true", help="read the first upright letter grid (H)")
     modes.add_argument("--solve", action="store_true", help="solve the first detected grid at four angles (V)")
     args = parser.parse_args()
+    if args.open:
+        open_photos(solve_photo)
+        return
     source = int(args.source) if args.source.isdecimal() else args.source
     try:
         run_live(source, mirror=args.mirror, grid=args.grid, warp=args.warp,
