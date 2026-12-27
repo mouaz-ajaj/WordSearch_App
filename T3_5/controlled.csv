@@ -1,0 +1,8 @@
+﻿case,expected,observed,edits
+unchanged,exact,exact,0
+second choice,tentative,tentative,1
+second and third choices,tentative,tentative,2
+three changes,missing,missing,0
+confident mismatch,missing,missing,0
+outside top three,missing,missing,0
+missing image,missing,missing,0

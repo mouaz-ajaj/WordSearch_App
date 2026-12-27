@@ -1,0 +1,244 @@
+﻿file,expected_cw,word,status,start,direction,edits,correct
+example_1.png,0,CAMERA,exact,"(4, 0)",E,0,1
+example_1.png,0,PIXEL,exact,"(5, 0)",S,0,1
+example_1.png,0,KERNEL,exact,"(0, 4)",SE,0,1
+example_1.png,0,FILTER,exact,"(9, 1)",NE,0,1
+example_1.png,0,CORNER,exact,"(9, 9)",W,0,1
+example_1.png,0,VISION,exact,"(8, 7)",N,0,1
+example_1.png,0,MATRIX,exact,"(3, 6)",SW,0,1
+example_1.png,0,EDGE,exact,"(3, 3)",NW,0,1
+example_1.png,0,ROBOT,missing,,,0,1
+example_1.png,90,CAMERA,exact,"(4, 0)",E,0,1
+example_1.png,90,PIXEL,exact,"(5, 0)",S,0,1
+example_1.png,90,KERNEL,exact,"(0, 4)",SE,0,1
+example_1.png,90,FILTER,exact,"(9, 1)",NE,0,1
+example_1.png,90,CORNER,exact,"(9, 9)",W,0,1
+example_1.png,90,VISION,exact,"(8, 7)",N,0,1
+example_1.png,90,MATRIX,exact,"(3, 6)",SW,0,1
+example_1.png,90,EDGE,exact,"(3, 3)",NW,0,1
+example_1.png,90,ROBOT,missing,,,0,1
+example_1.png,180,CAMERA,exact,"(4, 0)",E,0,1
+example_1.png,180,PIXEL,exact,"(5, 0)",S,0,1
+example_1.png,180,KERNEL,exact,"(0, 4)",SE,0,1
+example_1.png,180,FILTER,exact,"(9, 1)",NE,0,1
+example_1.png,180,CORNER,exact,"(9, 9)",W,0,1
+example_1.png,180,VISION,exact,"(8, 7)",N,0,1
+example_1.png,180,MATRIX,exact,"(3, 6)",SW,0,1
+example_1.png,180,EDGE,exact,"(3, 3)",NW,0,1
+example_1.png,180,ROBOT,missing,,,0,1
+example_1.png,270,CAMERA,exact,"(4, 0)",E,0,1
+example_1.png,270,PIXEL,exact,"(5, 0)",S,0,1
+example_1.png,270,KERNEL,exact,"(0, 4)",SE,0,1
+example_1.png,270,FILTER,exact,"(9, 1)",NE,0,1
+example_1.png,270,CORNER,exact,"(9, 9)",W,0,1
+example_1.png,270,VISION,exact,"(8, 7)",N,0,1
+example_1.png,270,MATRIX,exact,"(3, 6)",SW,0,1
+example_1.png,270,EDGE,exact,"(3, 3)",NW,0,1
+example_1.png,270,ROBOT,missing,,,0,1
+example_2.jpg,0,CAMERA,exact,"(2, 4)",SE,0,1
+example_2.jpg,0,PIXEL,exact,"(7, 5)",W,0,1
+example_2.jpg,0,KERNEL,exact,"(11, 11)",N,0,1
+example_2.jpg,0,FILTER,exact,"(11, 5)",E,0,1
+example_2.jpg,0,CORNER,exact,"(0, 9)",S,0,1
+example_2.jpg,0,VISION,exact,"(0, 5)",SW,0,1
+example_2.jpg,0,MATRIX,exact,"(11, 4)",NE,0,1
+example_2.jpg,0,EDGE,exact,"(8, 8)",NW,0,1
+example_2.jpg,0,ROBOT,missing,,,0,1
+example_2.jpg,90,CAMERA,exact,"(2, 4)",SE,0,1
+example_2.jpg,90,PIXEL,exact,"(7, 5)",W,0,1
+example_2.jpg,90,KERNEL,exact,"(11, 11)",N,0,1
+example_2.jpg,90,FILTER,exact,"(11, 5)",E,0,1
+example_2.jpg,90,CORNER,exact,"(0, 9)",S,0,1
+example_2.jpg,90,VISION,exact,"(0, 5)",SW,0,1
+example_2.jpg,90,MATRIX,exact,"(11, 4)",NE,0,1
+example_2.jpg,90,EDGE,exact,"(8, 8)",NW,0,1
+example_2.jpg,90,ROBOT,missing,,,0,1
+example_2.jpg,180,CAMERA,exact,"(2, 4)",SE,0,1
+example_2.jpg,180,PIXEL,exact,"(7, 5)",W,0,1
+example_2.jpg,180,KERNEL,exact,"(11, 11)",N,0,1
+example_2.jpg,180,FILTER,exact,"(11, 5)",E,0,1
+example_2.jpg,180,CORNER,exact,"(0, 9)",S,0,1
+example_2.jpg,180,VISION,exact,"(0, 5)",SW,0,1
+example_2.jpg,180,MATRIX,exact,"(11, 4)",NE,0,1
+example_2.jpg,180,EDGE,exact,"(8, 8)",NW,0,1
+example_2.jpg,180,ROBOT,missing,,,0,1
+example_2.jpg,270,CAMERA,exact,"(2, 4)",SE,0,1
+example_2.jpg,270,PIXEL,exact,"(7, 5)",W,0,1
+example_2.jpg,270,KERNEL,exact,"(11, 11)",N,0,1
+example_2.jpg,270,FILTER,tentative,"(11, 5)",E,1,1
+example_2.jpg,270,CORNER,exact,"(0, 9)",S,0,1
+example_2.jpg,270,VISION,exact,"(0, 5)",SW,0,1
+example_2.jpg,270,MATRIX,exact,"(11, 4)",NE,0,1
+example_2.jpg,270,EDGE,exact,"(8, 8)",NW,0,1
+example_2.jpg,270,ROBOT,missing,,,0,1
+example_3.png,0,IMAGE,exact,"(6, 4)",SE,0,1
+example_3.png,0,FOCUS,exact,"(9, 1)",E,0,1
+example_3.png,0,LENS,exact,"(10, 9)",W,0,1
+example_3.png,0,SHADOW,exact,"(5, 11)",N,0,1
+example_3.png,0,COLOR,exact,"(6, 6)",NE,0,1
+example_3.png,0,LIGHT,exact,"(4, 4)",SW,0,1
+example_3.png,0,ZOOM,exact,"(3, 7)",S,0,1
+example_3.png,0,ANGLE,exact,"(3, 11)",SW,0,1
+example_3.png,0,FRAME,exact,"(11, 11)",NW,0,1
+example_3.png,90,IMAGE,exact,"(6, 4)",SE,0,1
+example_3.png,90,FOCUS,exact,"(9, 1)",E,0,1
+example_3.png,90,LENS,exact,"(10, 9)",W,0,1
+example_3.png,90,SHADOW,exact,"(5, 11)",N,0,1
+example_3.png,90,COLOR,exact,"(6, 6)",NE,0,1
+example_3.png,90,LIGHT,exact,"(4, 4)",SW,0,1
+example_3.png,90,ZOOM,exact,"(3, 7)",S,0,1
+example_3.png,90,ANGLE,exact,"(3, 11)",SW,0,1
+example_3.png,90,FRAME,exact,"(11, 11)",NW,0,1
+example_3.png,180,IMAGE,exact,"(6, 4)",SE,0,1
+example_3.png,180,FOCUS,exact,"(9, 1)",E,0,1
+example_3.png,180,LENS,exact,"(10, 9)",W,0,1
+example_3.png,180,SHADOW,exact,"(5, 11)",N,0,1
+example_3.png,180,COLOR,exact,"(6, 6)",NE,0,1
+example_3.png,180,LIGHT,exact,"(4, 4)",SW,0,1
+example_3.png,180,ZOOM,exact,"(3, 7)",S,0,1
+example_3.png,180,ANGLE,exact,"(3, 11)",SW,0,1
+example_3.png,180,FRAME,exact,"(11, 11)",NW,0,1
+example_3.png,270,IMAGE,exact,"(6, 4)",SE,0,1
+example_3.png,270,FOCUS,exact,"(9, 1)",E,0,1
+example_3.png,270,LENS,exact,"(10, 9)",W,0,1
+example_3.png,270,SHADOW,exact,"(5, 11)",N,0,1
+example_3.png,270,COLOR,exact,"(6, 6)",NE,0,1
+example_3.png,270,LIGHT,exact,"(4, 4)",SW,0,1
+example_3.png,270,ZOOM,exact,"(3, 7)",S,0,1
+example_3.png,270,ANGLE,exact,"(3, 11)",SW,0,1
+example_3.png,270,FRAME,exact,"(11, 11)",NW,0,1
+example_4.png,0,SCALE,exact,"(5, 8)",NW,0,1
+example_4.png,0,ROTATE,exact,"(0, 6)",SE,0,1
+example_4.png,0,BLUR,exact,"(7, 13)",S,0,1
+example_4.png,0,MATCH,exact,"(6, 10)",N,0,1
+example_4.png,0,SHAPE,exact,"(1, 0)",E,0,1
+example_4.png,0,MASK,exact,"(13, 8)",W,0,1
+example_4.png,0,NOISE,exact,"(0, 8)",SW,0,1
+example_4.png,0,POINT,exact,"(12, 6)",N,0,1
+example_4.png,0,DEPTH,exact,"(7, 7)",NE,0,1
+example_4.png,90,SCALE,exact,"(5, 8)",NW,0,1
+example_4.png,90,ROTATE,exact,"(0, 6)",SE,0,1
+example_4.png,90,BLUR,exact,"(7, 13)",S,0,1
+example_4.png,90,MATCH,exact,"(6, 10)",N,0,1
+example_4.png,90,SHAPE,exact,"(1, 0)",E,0,1
+example_4.png,90,MASK,exact,"(13, 8)",W,0,1
+example_4.png,90,NOISE,exact,"(0, 8)",SW,0,1
+example_4.png,90,POINT,exact,"(12, 6)",N,0,1
+example_4.png,90,DEPTH,exact,"(7, 7)",NE,0,1
+example_4.png,180,SCALE,exact,"(5, 8)",NW,0,1
+example_4.png,180,ROTATE,exact,"(0, 6)",SE,0,1
+example_4.png,180,BLUR,exact,"(7, 13)",S,0,1
+example_4.png,180,MATCH,exact,"(6, 10)",N,0,1
+example_4.png,180,SHAPE,exact,"(1, 0)",E,0,1
+example_4.png,180,MASK,exact,"(13, 8)",W,0,1
+example_4.png,180,NOISE,exact,"(0, 8)",SW,0,1
+example_4.png,180,POINT,exact,"(12, 6)",N,0,1
+example_4.png,180,DEPTH,exact,"(7, 7)",NE,0,1
+example_4.png,270,SCALE,exact,"(5, 8)",NW,0,1
+example_4.png,270,ROTATE,exact,"(0, 6)",SE,0,1
+example_4.png,270,BLUR,exact,"(7, 13)",S,0,1
+example_4.png,270,MATCH,exact,"(6, 10)",N,0,1
+example_4.png,270,SHAPE,exact,"(1, 0)",E,0,1
+example_4.png,270,MASK,exact,"(13, 8)",W,0,1
+example_4.png,270,NOISE,exact,"(0, 8)",SW,0,1
+example_4.png,270,POINT,exact,"(12, 6)",N,0,1
+example_4.png,270,DEPTH,exact,"(7, 7)",NE,0,1
+frame_1798274535948763000.png,0,SCALE,exact,"(5, 8)",NW,0,1
+frame_1798274535948763000.png,0,ROTATE,exact,"(0, 6)",SE,0,1
+frame_1798274535948763000.png,0,BLUR,exact,"(7, 13)",S,0,1
+frame_1798274535948763000.png,0,MATCH,exact,"(6, 10)",N,0,1
+frame_1798274535948763000.png,0,SHAPE,exact,"(1, 0)",E,0,1
+frame_1798274535948763000.png,0,MASK,exact,"(13, 8)",W,0,1
+frame_1798274535948763000.png,0,NOISE,exact,"(0, 8)",SW,0,1
+frame_1798274535948763000.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274535948763000.png,0,DEPTH,exact,"(7, 7)",NE,0,1
+frame_1798274592428132100.png,0,SCALE,exact,"(5, 8)",NW,0,1
+frame_1798274592428132100.png,0,ROTATE,exact,"(0, 6)",SE,0,1
+frame_1798274592428132100.png,0,BLUR,exact,"(7, 13)",S,0,1
+frame_1798274592428132100.png,0,MATCH,exact,"(6, 10)",N,0,1
+frame_1798274592428132100.png,0,SHAPE,exact,"(1, 0)",E,0,1
+frame_1798274592428132100.png,0,MASK,exact,"(13, 8)",W,0,1
+frame_1798274592428132100.png,0,NOISE,exact,"(0, 8)",SW,0,1
+frame_1798274592428132100.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274592428132100.png,0,DEPTH,exact,"(7, 7)",NE,0,1
+frame_1798274604700915000.png,0,SCALE,tentative,"(5, 8)",NW,2,1
+frame_1798274604700915000.png,0,ROTATE,missing,,,0,0
+frame_1798274604700915000.png,0,BLUR,missing,,,0,0
+frame_1798274604700915000.png,0,MATCH,missing,,,0,0
+frame_1798274604700915000.png,0,SHAPE,missing,,,0,0
+frame_1798274604700915000.png,0,MASK,missing,,,0,0
+frame_1798274604700915000.png,0,NOISE,missing,,,0,0
+frame_1798274604700915000.png,0,POINT,tentative,"(12, 6)",N,1,1
+frame_1798274604700915000.png,0,DEPTH,missing,,,0,0
+frame_1798274678050786200.png,0,SCALE,missing,,,0,0
+frame_1798274678050786200.png,0,ROTATE,missing,,,0,0
+frame_1798274678050786200.png,0,BLUR,missing,,,0,0
+frame_1798274678050786200.png,0,MATCH,exact,"(6, 10)",N,0,1
+frame_1798274678050786200.png,0,SHAPE,missing,,,0,0
+frame_1798274678050786200.png,0,MASK,missing,,,0,0
+frame_1798274678050786200.png,0,NOISE,missing,,,0,0
+frame_1798274678050786200.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274678050786200.png,0,DEPTH,exact,"(7, 7)",NE,0,1
+frame_1798274678766075500.png,0,SCALE,missing,,,0,0
+frame_1798274678766075500.png,0,ROTATE,missing,,,0,0
+frame_1798274678766075500.png,0,BLUR,missing,,,0,0
+frame_1798274678766075500.png,0,MATCH,missing,,,0,0
+frame_1798274678766075500.png,0,SHAPE,missing,,,0,0
+frame_1798274678766075500.png,0,MASK,exact,"(13, 8)",W,0,1
+frame_1798274678766075500.png,0,NOISE,missing,,,0,0
+frame_1798274678766075500.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274678766075500.png,0,DEPTH,missing,,,0,0
+frame_1798274713391350100.png,0,SCALE,exact,"(5, 8)",NW,0,1
+frame_1798274713391350100.png,0,ROTATE,tentative,"(0, 6)",SE,1,1
+frame_1798274713391350100.png,0,BLUR,missing,,,0,0
+frame_1798274713391350100.png,0,MATCH,tentative,"(6, 10)",N,1,1
+frame_1798274713391350100.png,0,SHAPE,missing,,,0,0
+frame_1798274713391350100.png,0,MASK,exact,"(13, 8)",W,0,1
+frame_1798274713391350100.png,0,NOISE,exact,"(0, 8)",SW,0,1
+frame_1798274713391350100.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274713391350100.png,0,DEPTH,exact,"(7, 7)",NE,0,1
+frame_1798274727648471800.png,0,SCALE,exact,"(5, 8)",NW,0,1
+frame_1798274727648471800.png,0,ROTATE,missing,,,0,0
+frame_1798274727648471800.png,0,BLUR,missing,,,0,0
+frame_1798274727648471800.png,0,MATCH,missing,,,0,0
+frame_1798274727648471800.png,0,SHAPE,tentative,"(1, 0)",E,1,1
+frame_1798274727648471800.png,0,MASK,exact,"(13, 8)",W,0,1
+frame_1798274727648471800.png,0,NOISE,tentative,"(0, 8)",SW,2,1
+frame_1798274727648471800.png,0,POINT,exact,"(12, 6)",N,0,1
+frame_1798274727648471800.png,0,DEPTH,missing,,,0,0
+frame_1798274728814600600.png,270,SCALE,missing,,,0,0
+frame_1798274728814600600.png,270,ROTATE,missing,,,0,0
+frame_1798274728814600600.png,270,BLUR,missing,,,0,0
+frame_1798274728814600600.png,270,MATCH,missing,,,0,0
+frame_1798274728814600600.png,270,SHAPE,tentative,"(1, 0)",E,2,1
+frame_1798274728814600600.png,270,MASK,exact,"(13, 8)",W,0,1
+frame_1798274728814600600.png,270,NOISE,missing,,,0,0
+frame_1798274728814600600.png,270,POINT,missing,,,0,0
+frame_1798274728814600600.png,270,DEPTH,missing,,,0,0
+frame_1798274734705068300.png,270,SCALE,exact,"(5, 8)",NW,0,1
+frame_1798274734705068300.png,270,ROTATE,exact,"(0, 6)",SE,0,1
+frame_1798274734705068300.png,270,BLUR,exact,"(7, 13)",S,0,1
+frame_1798274734705068300.png,270,MATCH,tentative,"(6, 10)",N,1,1
+frame_1798274734705068300.png,270,SHAPE,missing,,,0,0
+frame_1798274734705068300.png,270,MASK,exact,"(13, 8)",W,0,1
+frame_1798274734705068300.png,270,NOISE,exact,"(0, 8)",SW,0,1
+frame_1798274734705068300.png,270,POINT,exact,"(12, 6)",N,0,1
+frame_1798274734705068300.png,270,DEPTH,tentative,"(7, 7)",NE,1,1
+frame_1798274749791183400.png,0,SCALE,missing,,,0,0
+frame_1798274749791183400.png,0,ROTATE,missing,,,0,0
+frame_1798274749791183400.png,0,BLUR,missing,,,0,0
+frame_1798274749791183400.png,0,MATCH,missing,,,0,0
+frame_1798274749791183400.png,0,SHAPE,missing,,,0,0
+frame_1798274749791183400.png,0,MASK,missing,,,0,0
+frame_1798274749791183400.png,0,NOISE,missing,,,0,0
+frame_1798274749791183400.png,0,POINT,missing,,,0,0
+frame_1798274749791183400.png,0,DEPTH,missing,,,0,0
+frame_1798274761316466900.png,0,SCALE,missing,,,0,0
+frame_1798274761316466900.png,0,ROTATE,missing,,,0,0
+frame_1798274761316466900.png,0,BLUR,tentative,"(7, 13)",S,1,1
+frame_1798274761316466900.png,0,MATCH,missing,,,0,0
+frame_1798274761316466900.png,0,SHAPE,missing,,,0,0
+frame_1798274761316466900.png,0,MASK,missing,,,0,0
+frame_1798274761316466900.png,0,NOISE,missing,,,0,0
+frame_1798274761316466900.png,0,POINT,missing,,,0,0
+frame_1798274761316466900.png,0,DEPTH,missing,,,0,0

@@ -1,0 +1,232 @@
+﻿shot,effect,filter,size,text_crop_psnr_db,frame_filter_ms
+01,Gaussian noise,Off,0,22.108,0
+01,Gaussian noise,Gaussian,3,30.189,0.042
+01,Gaussian noise,Median,3,29.226,0.13
+01,Gaussian noise,Bilateral,3,27.523,0.294
+01,Gaussian noise,Gaussian,5,31.84,0.127
+01,Gaussian noise,Median,5,30.749,0.838
+01,Gaussian noise,Bilateral,5,29.984,0.634
+01,Salt & pepper,Off,0,18.948,0
+01,Salt & pepper,Gaussian,3,27.052,0.069
+01,Salt & pepper,Median,3,40.188,0.144
+01,Salt & pepper,Bilateral,3,19.167,0.274
+01,Salt & pepper,Gaussian,5,28.966,0.137
+01,Salt & pepper,Median,5,34.482,0.841
+01,Salt & pepper,Bilateral,5,19.191,0.605
+01,Motion blur,Off,0,31.477,0
+01,Motion blur,Gaussian,3,31.362,0.056
+01,Motion blur,Median,3,31.357,0.126
+01,Motion blur,Bilateral,3,31.405,0.28
+01,Motion blur,Gaussian,5,31.212,0.12
+01,Motion blur,Median,5,30.986,0.842
+01,Motion blur,Bilateral,5,31.232,0.594
+02,Gaussian noise,Off,0,22.145,0
+02,Gaussian noise,Gaussian,3,30.16,0.049
+02,Gaussian noise,Median,3,29.083,0.144
+02,Gaussian noise,Bilateral,3,27.545,0.298
+02,Gaussian noise,Gaussian,5,31.554,0.113
+02,Gaussian noise,Median,5,30.325,0.866
+02,Gaussian noise,Bilateral,5,29.916,0.681
+02,Salt & pepper,Off,0,19.892,0
+02,Salt & pepper,Gaussian,3,28.016,0.047
+02,Salt & pepper,Median,3,40.59,0.131
+02,Salt & pepper,Bilateral,3,20.14,0.275
+02,Salt & pepper,Gaussian,5,29.828,0.114
+02,Salt & pepper,Median,5,34.883,0.83
+02,Salt & pepper,Bilateral,5,20.458,0.594
+02,Motion blur,Off,0,29.685,0
+02,Motion blur,Gaussian,3,29.498,0.05
+02,Motion blur,Median,3,29.532,0.14
+02,Motion blur,Bilateral,3,29.561,0.291
+02,Motion blur,Gaussian,5,29.277,0.116
+02,Motion blur,Median,5,29.051,0.851
+02,Motion blur,Bilateral,5,29.348,0.607
+03,Gaussian noise,Off,0,22.082,0
+03,Gaussian noise,Gaussian,3,30.213,0.052
+03,Gaussian noise,Median,3,29.223,0.131
+03,Gaussian noise,Bilateral,3,27.535,0.379
+03,Gaussian noise,Gaussian,5,31.937,0.116
+03,Gaussian noise,Median,5,31.008,0.916
+03,Gaussian noise,Bilateral,5,30.012,0.745
+03,Salt & pepper,Off,0,19.703,0
+03,Salt & pepper,Gaussian,3,28.066,0.057
+03,Salt & pepper,Median,3,38.832,0.13
+03,Salt & pepper,Bilateral,3,20.018,0.304
+03,Salt & pepper,Gaussian,5,30.131,0.116
+03,Salt & pepper,Median,5,34.151,0.876
+03,Salt & pepper,Bilateral,5,20.303,0.629
+03,Motion blur,Off,0,32.981,0
+03,Motion blur,Gaussian,3,32.755,0.051
+03,Motion blur,Median,3,32.882,0.138
+03,Motion blur,Bilateral,3,32.805,0.308
+03,Motion blur,Gaussian,5,32.547,0.119
+03,Motion blur,Median,5,32.606,0.897
+03,Motion blur,Bilateral,5,32.521,0.604
+04,Gaussian noise,Off,0,22.082,0
+04,Gaussian noise,Gaussian,3,30.252,0.05
+04,Gaussian noise,Median,3,29.317,0.128
+04,Gaussian noise,Bilateral,3,27.521,0.344
+04,Gaussian noise,Gaussian,5,32.287,0.12
+04,Gaussian noise,Median,5,31.802,0.846
+04,Gaussian noise,Bilateral,5,30.19,0.719
+04,Salt & pepper,Off,0,19.954,0
+04,Salt & pepper,Gaussian,3,28.206,0.057
+04,Salt & pepper,Median,3,41.447,0.135
+04,Salt & pepper,Bilateral,3,20.168,0.311
+04,Salt & pepper,Gaussian,5,30.448,0.113
+04,Salt & pepper,Median,5,36.559,0.844
+04,Salt & pepper,Bilateral,5,20.463,0.724
+04,Motion blur,Off,0,34.344,0
+04,Motion blur,Gaussian,3,34.136,0.059
+04,Motion blur,Median,3,34.181,0.163
+04,Motion blur,Bilateral,3,34.182,0.309
+04,Motion blur,Gaussian,5,33.915,0.094
+04,Motion blur,Median,5,33.8,0.894
+04,Motion blur,Bilateral,5,33.897,0.752
+05,Gaussian noise,Off,0,22.082,0
+05,Gaussian noise,Gaussian,3,30.231,0.056
+05,Gaussian noise,Median,3,29.33,0.129
+05,Gaussian noise,Bilateral,3,27.522,0.342
+05,Gaussian noise,Gaussian,5,32.229,0.089
+05,Gaussian noise,Median,5,31.76,0.866
+05,Gaussian noise,Bilateral,5,30.173,0.826
+05,Salt & pepper,Off,0,19.937,0
+05,Salt & pepper,Gaussian,3,28.148,0.058
+05,Salt & pepper,Median,3,41.263,0.158
+05,Salt & pepper,Bilateral,3,20.14,0.316
+05,Salt & pepper,Gaussian,5,30.348,0.106
+05,Salt & pepper,Median,5,36.494,0.907
+05,Salt & pepper,Bilateral,5,20.424,0.657
+05,Motion blur,Off,0,34.457,0
+05,Motion blur,Gaussian,3,34.232,0.058
+05,Motion blur,Median,3,34.294,0.153
+05,Motion blur,Bilateral,3,34.275,0.342
+05,Motion blur,Gaussian,5,33.999,0.103
+05,Motion blur,Median,5,33.87,0.91
+05,Motion blur,Bilateral,5,33.989,0.703
+06,Gaussian noise,Off,0,22.098,0
+06,Gaussian noise,Gaussian,3,30.224,0.059
+06,Gaussian noise,Median,3,29.25,0.126
+06,Gaussian noise,Bilateral,3,27.529,0.278
+06,Gaussian noise,Gaussian,5,32.05,0.107
+06,Gaussian noise,Median,5,31.202,0.929
+06,Gaussian noise,Bilateral,5,30.106,0.73
+06,Salt & pepper,Off,0,19.878,0
+06,Salt & pepper,Gaussian,3,28.078,0.064
+06,Salt & pepper,Median,3,40.519,0.135
+06,Salt & pepper,Bilateral,3,20.092,0.338
+06,Salt & pepper,Gaussian,5,30.182,0.087
+06,Salt & pepper,Median,5,35.199,0.897
+06,Salt & pepper,Bilateral,5,20.369,0.672
+06,Motion blur,Off,0,32.881,0
+06,Motion blur,Gaussian,3,32.755,0.053
+06,Motion blur,Median,3,32.775,0.18
+06,Motion blur,Bilateral,3,32.785,0.301
+06,Motion blur,Gaussian,5,32.597,0.111
+06,Motion blur,Median,5,32.409,0.881
+06,Motion blur,Bilateral,5,32.597,0.646
+07,Gaussian noise,Off,0,22.08,0
+07,Gaussian noise,Gaussian,3,30.367,0.063
+07,Gaussian noise,Median,3,29.413,0.16
+07,Gaussian noise,Bilateral,3,27.556,0.316
+07,Gaussian noise,Gaussian,5,32.368,0.087
+07,Gaussian noise,Median,5,31.706,0.846
+07,Gaussian noise,Bilateral,5,30.222,0.791
+07,Salt & pepper,Off,0,19.956,0
+07,Salt & pepper,Gaussian,3,28.269,0.056
+07,Salt & pepper,Median,3,41.779,0.128
+07,Salt & pepper,Bilateral,3,20.157,0.295
+07,Salt & pepper,Gaussian,5,30.467,0.099
+07,Salt & pepper,Median,5,36.308,0.906
+07,Salt & pepper,Bilateral,5,20.432,0.711
+07,Motion blur,Off,0,33.732,0
+07,Motion blur,Gaussian,3,33.606,0.054
+07,Motion blur,Median,3,33.649,0.138
+07,Motion blur,Bilateral,3,33.633,0.289
+07,Motion blur,Gaussian,5,33.441,0.07
+07,Motion blur,Median,5,33.343,0.88
+07,Motion blur,Bilateral,5,33.417,0.742
+08,Gaussian noise,Off,0,22.065,0
+08,Gaussian noise,Gaussian,3,30.411,0.058
+08,Gaussian noise,Median,3,29.606,0.134
+08,Gaussian noise,Bilateral,3,27.572,0.36
+08,Gaussian noise,Gaussian,5,32.723,0.111
+08,Gaussian noise,Median,5,32.511,0.849
+08,Gaussian noise,Bilateral,5,30.358,0.732
+08,Salt & pepper,Off,0,19.94,0
+08,Salt & pepper,Gaussian,3,28.295,0.05
+08,Salt & pepper,Median,3,44.26,0.126
+08,Salt & pepper,Bilateral,3,20.127,0.339
+08,Salt & pepper,Gaussian,5,30.642,0.101
+08,Salt & pepper,Median,5,38.832,0.852
+08,Salt & pepper,Bilateral,5,20.403,0.686
+08,Motion blur,Off,0,37.819,0
+08,Motion blur,Gaussian,3,37.293,0.061
+08,Motion blur,Median,3,37.499,0.138
+08,Motion blur,Bilateral,3,37.393,0.292
+08,Motion blur,Gaussian,5,36.792,0.098
+08,Motion blur,Median,5,36.524,0.859
+08,Motion blur,Bilateral,5,36.748,0.598
+09,Gaussian noise,Off,0,22.123,0
+09,Gaussian noise,Gaussian,3,30.212,0.049
+09,Gaussian noise,Median,3,29.282,0.126
+09,Gaussian noise,Bilateral,3,27.56,0.334
+09,Gaussian noise,Gaussian,5,31.918,0.11
+09,Gaussian noise,Median,5,31.059,0.847
+09,Gaussian noise,Bilateral,5,30.099,0.732
+09,Salt & pepper,Off,0,19.618,0
+09,Salt & pepper,Gaussian,3,27.768,0.054
+09,Salt & pepper,Median,3,40.729,0.125
+09,Salt & pepper,Bilateral,3,19.94,0.363
+09,Salt & pepper,Gaussian,5,29.752,0.103
+09,Salt & pepper,Median,5,34.923,0.884
+09,Salt & pepper,Bilateral,5,20.22,0.648
+09,Motion blur,Off,0,34.263,0
+09,Motion blur,Gaussian,3,33.804,0.063
+09,Motion blur,Median,3,34.02,0.134
+09,Motion blur,Bilateral,3,33.973,0.329
+09,Motion blur,Gaussian,5,33.368,0.104
+09,Motion blur,Median,5,33.035,0.936
+09,Motion blur,Bilateral,5,33.469,0.624
+10,Gaussian noise,Off,0,22.129,0
+10,Gaussian noise,Gaussian,3,30.362,0.053
+10,Gaussian noise,Median,3,29.446,0.132
+10,Gaussian noise,Bilateral,3,27.61,0.35
+10,Gaussian noise,Gaussian,5,32.24,0.101
+10,Gaussian noise,Median,5,31.469,0.848
+10,Gaussian noise,Bilateral,5,30.251,0.722
+10,Salt & pepper,Off,0,19.147,0
+10,Salt & pepper,Gaussian,3,27.286,0.049
+10,Salt & pepper,Median,3,41.284,0.133
+10,Salt & pepper,Bilateral,3,19.487,0.3
+10,Salt & pepper,Gaussian,5,29.327,0.092
+10,Salt & pepper,Median,5,35.786,0.867
+10,Salt & pepper,Bilateral,5,19.632,0.79
+10,Motion blur,Off,0,32.949,0
+10,Motion blur,Gaussian,3,32.786,0.055
+10,Motion blur,Median,3,32.816,0.207
+10,Motion blur,Bilateral,3,32.825,0.338
+10,Motion blur,Gaussian,5,32.606,0.075
+10,Motion blur,Median,5,32.53,0.894
+10,Motion blur,Bilateral,5,32.599,0.695
+11,Gaussian noise,Off,0,24.027,0
+11,Gaussian noise,Gaussian,3,29.989,0.053
+11,Gaussian noise,Median,3,29.653,0.177
+11,Gaussian noise,Bilateral,3,28.693,0.296
+11,Gaussian noise,Gaussian,5,30.338,0.095
+11,Gaussian noise,Median,5,30.149,0.857
+11,Gaussian noise,Bilateral,5,30.102,0.784
+11,Salt & pepper,Off,0,17.697,0
+11,Salt & pepper,Gaussian,3,25.598,0.07
+11,Salt & pepper,Median,3,38.152,0.166
+11,Salt & pepper,Bilateral,3,17.704,0.32
+11,Salt & pepper,Gaussian,5,27.419,0.104
+11,Salt & pepper,Median,5,33.075,0.867
+11,Salt & pepper,Bilateral,5,17.677,0.565
+11,Motion blur,Off,0,29.492,0
+11,Motion blur,Gaussian,3,29.354,0.061
+11,Motion blur,Median,3,29.411,0.135
+11,Motion blur,Bilateral,3,29.39,0.343
+11,Motion blur,Gaussian,5,29.183,0.1
+11,Motion blur,Median,5,29.163,0.933
+11,Motion blur,Bilateral,5,29.2,0.669

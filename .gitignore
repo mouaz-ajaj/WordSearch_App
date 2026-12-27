@@ -1,0 +1,21 @@
+# Python and local development
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store
+
+# Private camera captures and exports
+/snapshots/
+/warps/
+
+# Local milestone archives
+*.zip

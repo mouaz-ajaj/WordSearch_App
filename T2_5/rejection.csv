@@ -1,0 +1,39 @@
+﻿group,file,expected,accepted,result,reason,candidates,repeat,coverage,variation
+previous_grid,frame_1798274535948763000.png,1,1,TP,Grid found,5,0.6756,1.0,0.2344512641429901
+previous_grid,frame_1798274592428132100.png,1,1,TP,Grid found,2,0.6577,1.0,0.2352551966905594
+previous_grid,frame_1798274604700915000.png,1,1,TP,Grid found,2,0.4734,0.9666666666666667,0.23878338932991028
+previous_grid,frame_1798274678050786200.png,1,1,TP,Grid found,2,0.656,1.0,0.2546164095401764
+previous_grid,frame_1798274678766075500.png,1,1,TP,Grid found,2,0.6609,1.0,0.2646028697490692
+previous_grid,frame_1798274713391350100.png,1,1,TP,Grid found,2,0.497,1.0,0.245784193277359
+previous_grid,frame_1798274727648471800.png,1,1,TP,Grid found,2,0.598,0.9948979591836735,0.3256216049194336
+previous_grid,frame_1798274728814600600.png,1,1,TP,Grid found,2,0.5955,0.9795918367346939,0.3574870228767395
+previous_grid,frame_1798274734705068300.png,1,1,TP,Grid found,2,0.5803,0.9693877551020408,0.2928108274936676
+previous_grid,frame_1798274749791183400.png,1,1,TP,Grid found,6,0.3154,0.9744897959183674,0.283417284488678
+previous_grid,frame_1798274761316466900.png,1,1,TP,Grid found,5,0.5837,0.9948979591836735,0.24466970562934875
+example,example_1.png,1,1,TP,Grid found,2,0.6804,1.0,0.2116153985261917
+example,example_2.jpg,1,1,TP,Grid found,4,0.6559,1.0,0.16559946537017822
+example,example_3.png,1,1,TP,Grid found,2,0.6909,1.0,0.2573152184486389
+example,example_4.png,1,1,TP,Grid found,2,0.6811,1.0,0.2588169574737549
+synthetic,letters,1,1,TP,Grid found,4,0.6935,1.0,0.18119901418685913
+synthetic,paragraph,0,0,TN,Weak row or column pattern,8,0.0,,
+synthetic,empty,0,0,TN,No grid outline,0,0.0,,
+synthetic,columns,0,0,TN,Too many empty or dense cells,8,0.6937,0.6,
+synthetic,dots,0,0,TN,Uniform marks,8,0.8552,1.0,0.039226774126291275
+synthetic,ruled,0,0,TN,Too little or too much ink,6,0.0,,
+synthetic,tilted_grid,1,1,TP,Grid found,2,0.745,1.0,0.19049713015556335
+synthetic,blank_paper,0,0,TN,Too little or too much ink,8,0.0,,
+synthetic,tilted_text,0,0,TN,Weak row or column pattern,4,0.0,,
+synthetic,text,0,0,TN,Weak row or column pattern,8,0.0,,
+synthetic,dark,0,0,TN,No grid outline,0,0.0,,
+synthetic,shadow,0,0,TN,No grid outline,0,0.0,,
+lab,chessboard.jpg,0,0,TN,Too few separate marks,2,0.0,,
+lab,circles.png,0,0,TN,Weak row or column pattern,4,0.1883,,
+lab,numbers table.png,0,0,TN,Too little or too much ink,26,0.0,,
+lab,sudoku.jpg,0,0,TN,Weak row or column pattern,21,0.268,,
+lab,sudoku2.png,0,0,TN,Weak row or column pattern,8,0.1812,,
+lab,table.png,0,0,TN,Too little or too much ink,26,0.0,,
+extra_negative,background_crop_1.png,0,0,TN,No grid outline,0,0.0,,
+extra_negative,background_crop_2.png,0,0,TN,No grid outline,0,0.0,,
+extra_negative,background_crop_3.png,0,0,TN,No grid outline,0,0.0,,
+extra_negative,project_page_3.png,0,0,TN,No grid outline,0,0.0,,
+extra_negative,project_page_8_text_only.png,0,0,TN,No grid outline,0,0.0,,
